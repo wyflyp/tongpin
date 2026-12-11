@@ -1,0 +1,19 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# Qoder Sites 本地部署描述符（含账号/站点 ID，属机器本地状态）
+.tongpin.qoder.site
+*.qoder.site
+*.qoder.site.bak-*
+
+# WorkBuddy 本地工作区状态
+.workbuddy/
+
+# 音频原始素材（未降噪的原始录音，不入库）
+assets/voice-sample-raw.wav
+
+# 系统
+.DS_Store
+Thumbs.db
+*.log

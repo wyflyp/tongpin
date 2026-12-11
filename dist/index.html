@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>同频 · 一颗必须两个人同时在场才能打开的胶囊</title>
+<meta name="description" content="同频：A 录一段语音，B 写一段话，封存到约定之日。届时两人各按住自己那一半，同时按住，胶囊才会裂开。一个人拿着，它什么都不是。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- ========== 首页 ========== -->
+  <section id="view-home" class="view">
+    <header class="wordmark">
+      <svg class="mark-crack" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 9 L10 3 L18 10 L27 2 L35 9 L43 4"/></svg>
+      <span>同频</span>
+      <small>同 频 · T O N G P I N</small>
+    </header>
+
+    <div class="hero">
+      <svg id="capsule-home" viewBox="0 0 320 160" role="img" aria-label="一颗封存的胶囊，中间有一道缝">
+        <g class="half half-l"><path d="M160 10 H80 a70 70 0 0 0 0 140 H160 Z"/></g>
+        <g class="half half-r"><path d="M160 10 H240 a70 70 0 0 1 0 140 H160 Z"/></g>
+        <path class="seam" d="M160 10 L155 42 L165 70 L154 100 L163 130 L158 150"/>
+        <g class="wax"><circle cx="160" cy="80" r="13"/><path d="M154 80 h12 M160 74 v12"/></g>
+        <text class="tag" x="112" y="86" text-anchor="middle">A</text>
+        <text class="tag" x="208" y="86" text-anchor="middle">B</text>
+      </svg>
+      <p class="thesis">一颗必须<b>两个人同时在场</b>才能打开的胶囊。</p>
+      <p class="thesis-sub">A 录一段语音，B 写一段话，封存到约定之日。<br>届时各按住自己那一半——同时按住，才会裂开。<br>一个人拿着，它什么都不是。</p>
+    </div>
+
+    <div class="actions">
+      <a class="btn-primary" href="#demo">看看它怎么裂开<i></i></a>
+      <button class="btn-secondary" id="btn-create" type="button">创建一颗胶囊</button>
+    </div>
+    <p class="create-note">现在只能为另一个人创建 —— 两个人各自录一半那部分还没开放</p>
+    <p class="foot-note">零注册 · 手机浏览器直接用 · 单人可体验完整演示</p>
+  </section>
+
+  <!-- ========== 演示模式 ========== -->
+  <section id="view-demo" class="view" hidden>
+    <div class="demo-badge" id="demo-badge">演示模式 · 非真实双人 · 示例内容</div>
+
+    <!-- 阶段一：封存 + 倒计时 -->
+    <div id="demo-sealed" class="stage">
+      <h2 class="stage-title">已封存</h2>
+      <p class="seal-theme">有些话只能在说完之后还在等的时候讲。</p>
+      <svg id="capsule-sealed" viewBox="0 0 320 160" aria-hidden="true">
+        <g class="half half-l"><path d="M160 10 H80 a70 70 0 0 0 0 140 H160 Z"/></g>
+        <g class="half half-r"><path d="M160 10 H240 a70 70 0 0 1 0 140 H160 Z"/></g>
+        <path class="seam" d="M160 10 L155 42 L165 70 L154 100 L163 130 L158 150"/>
+        <g class="wax"><circle cx="160" cy="80" r="13"/><path d="M154 80 h12 M160 74 v12"/></g>
+      </svg>
+      <div class="seal-info">
+        <p><span class="stamp">封 A</span><span id="seal-a-meta">一段语音 · 12 秒 · 封入于 11 月 3 日</span></p>
+        <p><span class="stamp">封 B</span>一段文字 · 107 字 · 封入于 11 月 5 日</p>
+      </div>
+      <div class="countdown"><span id="cd-num">00:10</span><small>后解锁（演示已加速）</small>
+        <button class="btn-skip" id="btn-skip" type="button">跳过等待 →</button>
+      </div>
+    </div>
+
+    <!-- 阶段二：双人按住 -->
+    <div id="demo-hold" class="stage" hidden>
+      <h2 class="stage-title">到期了。两个人，各按住自己那一半。</h2>
+      <svg id="capsule-hold" viewBox="0 0 320 160" aria-hidden="true">
+        <g class="half half-l" id="hold-l"><path d="M160 10 H80 a70 70 0 0 0 0 140 H160 Z"/></g>
+        <g class="half half-r" id="hold-r"><path d="M160 10 H240 a70 70 0 0 1 0 140 H160 Z"/></g>
+        <g class="cracks">
+          <path class="crack crack-from-l" d="M84 80 C106 72 126 90 146 78 C152 74 156 79 159 78"/>
+          <path class="crack crack-from-r" d="M236 80 C214 72 194 90 174 78 C168 74 164 79 161 78"/>
+        </g>
+        <text class="tag" x="112" y="52" text-anchor="middle">A 的语音</text>
+        <text class="tag" x="208" y="52" text-anchor="middle">B 的文字</text>
+      </svg>
+      <div class="pads">
+        <button class="pad" id="pad-l" type="button">按住左半<i>A</i></button>
+        <button class="pad" id="pad-r" type="button">按住右半<i>B</i></button>
+      </div>
+      <p class="hold-status" id="hold-status">两边同时按住，胶囊才会裂开</p>
+      <p class="hold-hint" id="hold-hint">这里需要两个不同的手 · 也即两个不同的人</p>
+      <p class="sim-state" id="sim-state" hidden></p>
+      <p class="pair-live" id="pair-live" hidden></p>
+
+      <!-- 路B：真双人入口，次要位置（首页大按钮永远给路A） -->
+      <div class="alt-path">
+        <button class="btn-alt" id="btn-pair" type="button">有另一个人？试试真的两个人 →</button>
+        <p class="alt-note">两台设备各按住自己那一半。只有一个人在，永远打不开。</p>
+      </div>
+    </div>
+
+    <!-- 路B：配对 -->
+    <div id="demo-pair" class="stage" hidden>
+      <h2 class="stage-title">真的两个人</h2>
+      <p class="pair-lead">把这条链接发给对方，两人同时打开、各按住自己那一半即可。<span class="pair-mode" id="pair-mode">当前通道：未连接</span></p>
+      <div class="pair-code-box"><small>配对码 · 这颗胶囊在哪</small><p id="pair-code" class="pair-code">——</p></div>
+      <p class="peer-state" id="peer-state"></p>
+      <div class="pair-actions">
+        <button class="btn-secondary" id="btn-pair-copy" type="button">复制分享链接</button>
+        <button class="btn-secondary" id="btn-pair-back" type="button">← 回到演示按住</button>
+      </div>
+      <p class="pair-join-note">对方不必抄这八个字。你复制出去的是一条邀请函：它只证明"这一半被转交给了我"，<br>另一半的钥匙在对方点开的那一刻才由服务端交给他 —— 你从头到尾没有拿到过它。<br>只报得出配对码的人，服务端不会把另一半交给他 —— 包括你自己在内。</p>
+      <p class="pair-foot" id="pair-foot"></p>
+    </div>
+
+    <!-- 阶段三：开盖 -->
+    <div id="demo-open" class="stage" hidden>
+      <div class="split">
+        <div class="col col-a">
+          <p class="col-head">左声道 · 来自 A<small id="voice-meta">语音 12″ · 录于 11 月 3 日 21:14</small></p>
+          <canvas id="wave" width="320" height="120"></canvas>
+          <p class="wave-note" id="wave-note"></p>
+          <button class="btn-play" id="btn-play" type="button"><span id="play-ico">▶</span> <span id="play-txt">播放</span><i id="play-note">示意音</i></button>
+        </div>
+        <div class="col col-b">
+          <p class="col-head">右声道 · 来自 B<small>文字 · 写于 11 月 5 日 00:22</small></p>
+          <blockquote id="letter-b">我其实想问的是，你有没有留一点钱给自己。<br><br>但我每次话到嘴边就拐了弯 —— 我想说的其实是“我心疼你”，说出来却变成了“记得按时吃饭”。<br><br>我一直觉得你在敷衍我，其实我每次都听出来了。但我怕一说破，眼前这个平的场面就没了。所以我说“等下次见面再说”，说了很多次。<br><br>这次我不说了，等你真的打开它，我们再讲。</blockquote>
+        </div>
+      </div>
+      <p class="opened-line">你们在<b>第 68 天</b>打开了它<span class="dim">从封存到打开，一共等了 68 天。</span></p>
+      <p class="sim-open-note" id="sim-open-note" hidden>本次开盖中 B 侧是<b>模拟按住</b> —— 真实胶囊里，这里应是另一个人的设备、另一个人的手。</p>
+      <p class="sim-open-note" id="mouse-open-note" hidden>本次开盖用的是<b>鼠标</b>：一只鼠标只有一个指针，按不住两半，所以你点了两下 —— 这两下就是"两个人的在场"在这台设备上唯一能给出的证据。它是演示，不是两个人。</p>
+      <p class="sim-open-note real-open-note" id="real-open-note" hidden>本次开盖走的是<b>真双人通道</b>：两半由两台设备各自按住，服务端只做中转 —— 但它认得另一半该由谁来按。</p>
+      <div class="actions">
+        <button class="btn-primary" id="btn-replay" type="button">再裂一次<i></i></button>
+        <a class="btn-secondary" href="#">回到首页</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="store.js"></script>
+<script src="pair.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
